@@ -118,7 +118,7 @@
   }
   .cell-btn:hover { transform: translateY(-3px); }
   .cell-btn:active { transform: scale(0.98); transition: transform 100ms ease-out; }
-  .cell-btn:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
+  .cell-btn:focus-visible { outline: 2px solid #ffffff; outline-offset: 5px; }
 
   /* Full-bleed TRUE 9:16 reel ratio (no wide landscape wrapper!) */
   .cell-img {
@@ -126,7 +126,6 @@
     overflow: hidden; opacity: var(--dom);
     border-radius: 14px;
     background: #0c0c0f;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
   }
   .cell figcaption {
     display: flex; justify-content: space-between; align-items: center; gap: 8px;
@@ -141,7 +140,7 @@
     font-variant-numeric: tabular-nums; flex: 0 0 auto;
   }
   .cell figcaption .cap-dot {
-    width: 6px; height: 6px; border-radius: 50%; background: #fff;
+    width: 6px; height: 6px; border-radius: 50%; background: #ffffff;
     animation: recPulse 1.6s ease-in-out infinite;
   }
 
@@ -153,7 +152,6 @@
     padding: 7.5% 7% 6.5%;
     border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: inherit;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
   }
   .reel-glow {
     position: absolute; inset: -24%; pointer-events: none;
@@ -190,7 +188,6 @@
   .reel-badge { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
   .reel-rec {
     width: 6px; height: 6px; border-radius: 50%; background: #ff3b30;
-    box-shadow: 0 0 8px rgba(255, 59, 48, 0.9);
     animation: recPulse 1.4s ease-in-out infinite;
   }
   .reel-time {
@@ -209,7 +206,6 @@
     display: grid; place-items: center;
     background: rgba(255, 255, 255, 0.11);
     border: 1.5px solid rgba(255, 255, 255, 0.3);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
     backdrop-filter: blur(10px);
     animation: ringBreath 2.8s ease-in-out infinite;
   }
@@ -329,23 +325,28 @@
   .tool-card {
     --card-accent: #ffffff;
     --card-glow: rgba(255, 255, 255, 0.14);
+    --card-border: rgba(255, 255, 255, 0.16);
     flex: 0 0 auto; position: relative;
     width: 84vw; max-width: 390px;
     height: min(68svh, 540px); min-height: 390px;
     border-radius: 26px; padding: 22px;
     display: grid; grid-template-columns: 1fr; gap: 16px; align-items: stretch;
-    background: linear-gradient(155deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.025) 100%);
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.025) 100%);
     backdrop-filter: blur(24px) saturate(160%);
     -webkit-backdrop-filter: blur(24px) saturate(160%);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 30px 70px rgba(0, 0, 0, 0.48);
+    border: 1px solid var(--card-border);
     overflow: hidden; transform-origin: center center;
     will-change: transform, opacity;
   }
   .tool-card::before {
-    content: ""; position: absolute; inset: -30% -15% auto auto; width: 65%; aspect-ratio: 1;
-    border-radius: 50%; background: radial-gradient(circle, var(--card-glow) 0%, transparent 70%);
-    pointer-events: none; filter: blur(24px); opacity: 0.9;
+    content: ""; position: absolute; inset: -25% -12% auto auto; width: 75%; aspect-ratio: 1;
+    border-radius: 50%; background: radial-gradient(circle, var(--card-glow) 0%, transparent 68%);
+    pointer-events: none; filter: blur(28px); opacity: 0.95;
+  }
+  .tool-role {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    color: #fff; padding: 4px 10px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08); border: 1px solid var(--card-border);
   }
   .tool-copy { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
   .tool-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -362,7 +363,6 @@
   .tool-icon-row { display: flex; align-items: center; gap: 10px; }
   .tool-icon {
     width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.28);
     flex: 0 0 auto;
   }
   .tool-icon svg { width: 28px; height: 28px; display: block; }
@@ -388,7 +388,6 @@
     min-height: 142px;
     background: rgba(8, 8, 11, 0.62);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
     display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
     will-change: transform;
   }
@@ -404,32 +403,41 @@
   .cc-clip { height: 100%; border-radius: 4px; }
   .cc-playhead {
     position: absolute; top: -8px; bottom: -8px; left: 0; width: 2px; border-radius: 2px;
-    background: #ffffff; box-shadow: 0 0 12px rgba(255, 255, 255, 0.9);
-    animation: ccScrub 4.2s linear infinite;
+    background: #ffffff;    animation: ccScrub 4.2s linear infinite;
   }
   @keyframes ccScrub { 0% { transform: translateX(6px); } 100% { transform: translateX(220px); } }
 
-  /* Adobe Pr / Ae micro-UI */
-  .ae-suite { display: flex; flex-direction: column; gap: 10px; margin: auto 0; }
-  .ae-badges { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .ae-tile {
-    padding: 12px 10px; border-radius: 12px;
-    background: rgba(0, 0, 91, 0.85); border: 1.5px solid rgba(153, 153, 255, 0.55);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
-    display: flex; flex-direction: column; gap: 2px;
+  /* DaVinci Resolve Color Wheels micro-UI */
+  .dv-suite { display: flex; flex-direction: column; gap: 12px; margin: auto 0; }
+  .dv-wheels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .dv-wheel-item { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .dv-ring {
+    width: 50px; height: 50px; border-radius: 50%; position: relative;
+    padding: 3px;
+    background: conic-gradient(from 0deg, #ff4d4d, #fbbf24, #34d399, #38bdf8, #a855f7, #ff4d4d);
   }
-  .ae-tile strong { font-size: 22px; line-height: 1; letter-spacing: -0.03em; color: #9999ff; }
-  .ae-tile span { font-size: 9px; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255, 255, 255, 0.72); }
-  .ae-curve { width: 100%; height: 48px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); padding: 6px; }
-  .ae-curve path { stroke-dasharray: 280; stroke-dashoffset: 0; animation: curveDraw 3.6s ease-in-out infinite alternate; }
-  @keyframes curveDraw { 0% { stroke-dashoffset: 90; } 100% { stroke-dashoffset: 0; } }
+  .dv-ring-in {
+    width: 100%; height: 100%; border-radius: 50%;
+    background: #101218; display: grid; place-items: center;
+  }
+  .dv-dot { width: 5px; height: 5px; border-radius: 50%; background: #ffffff; }
+  .dv-wheel-item span { font-size: 8.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.68); }
+  .dv-nodes { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.05); }
+  .dv-node {
+    font-size: 9px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 4px 7px; border-radius: 6px;
+    background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35); color: #bae6fd;
+  }
+  .dv-node.is-lut { background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.35); color: #a7f3d0; }
+  .dv-node.is-out { background: rgba(255, 77, 77, 0.14); border-color: rgba(255, 77, 77, 0.35); color: #fecaca; }
+  .dv-wire { flex: 1; height: 1px; background: rgba(255, 255, 255, 0.28); }
 
   /* Canva layout grid micro-UI */
   .cv-canvas { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 8px; margin: auto 0; height: 112px; }
   .cv-frame {
     border-radius: 12px; position: relative; overflow: hidden;
-    background: linear-gradient(155deg, rgba(0, 196, 204, 0.34), rgba(125, 42, 232, 0.44));
-    border: 1px solid rgba(255, 255, 255, 0.22); padding: 12px;
+    background: linear-gradient(155deg, rgba(0, 196, 204, 0.42), rgba(125, 42, 232, 0.52));
+    border: 1px solid rgba(255, 255, 255, 0.24); padding: 12px;
     display: flex; flex-direction: column; justify-content: flex-end;
   }
   .cv-frame::after {
@@ -449,14 +457,14 @@
   .fg-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: auto 0; height: 112px; align-items: center; }
   .fg-node {
     height: 100%; max-height: 108px; border-radius: 9px; position: relative;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1.5px dashed rgba(26, 188, 254, 0.65);
+    background: rgba(26, 188, 254, 0.08);
+    border: 1.5px dashed rgba(26, 188, 254, 0.72);
     display: flex; flex-direction: column; justify-content: space-between; padding: 6px;
   }
-  .fg-node.is-solid { border-style: solid; border-color: rgba(162, 89, 255, 0.72); background: rgba(162, 89, 255, 0.14); }
-  .fg-node.is-green { border-style: solid; border-color: rgba(10, 207, 131, 0.72); background: rgba(10, 207, 131, 0.12); }
-  .fg-node span { font-size: 8px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: rgba(255, 255, 255, 0.78); }
-  .fg-bar { height: 4px; border-radius: 3px; background: rgba(255, 255, 255, 0.35); }
+  .fg-node.is-solid { border-style: solid; border-color: rgba(162, 89, 255, 0.78); background: rgba(162, 89, 255, 0.16); }
+  .fg-node.is-green { border-style: solid; border-color: rgba(10, 207, 131, 0.78); background: rgba(10, 207, 131, 0.14); }
+  .fg-node span { font-size: 8px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: rgba(255, 255, 255, 0.86); }
+  .fg-bar { height: 4px; border-radius: 3px; background: rgba(255, 255, 255, 0.45); }
   .fg-handle { position: absolute; width: 5px; height: 5px; background: #fff; border: 1.5px solid #1abcfe; border-radius: 1px; }
   .fg-handle.tl { top: -3px; left: -3px; } .fg-handle.tr { top: -3px; right: -3px; }
   .fg-handle.bl { bottom: -3px; left: -3px; } .fg-handle.br { bottom: -3px; right: -3px; }
@@ -481,13 +489,11 @@
     backdrop-filter: blur(22px) saturate(180%);
     -webkit-backdrop-filter: blur(22px) saturate(180%);
     border: 1px solid rgba(255, 255, 255, 0.14);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 16px 40px rgba(0, 0, 0, 0.45);
   }
   .tools-pills { position: relative; display: flex; align-items: center; gap: 2px; }
   .tools-active-pill {
     position: absolute; top: 0; bottom: 0; left: 0; border-radius: 999px;
-    background: rgba(255, 255, 255, 0.96);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    background: #ffffff;
     will-change: transform, width; pointer-events: none;
   }
   .tool-pill {
@@ -598,7 +604,6 @@
     display: grid; place-items: center;
     background: var(--studio);
     border: 1.5px solid var(--bg);
-    box-shadow: 0 0 0 6px rgba(231, 34, 0, 0.10);
     font-family: "Anton", Impact, sans-serif; font-size: 17px; letter-spacing: 0.02em;
     color: #ff4526; font-variant-numeric: tabular-nums;
     position: relative; z-index: 2;
@@ -608,7 +613,6 @@
     border-radius: 22px; padding: 24px 22px 26px;
     background: linear-gradient(155deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
     border: 1px solid rgba(255, 255, 255, 0.11);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 18px 44px rgba(0, 0, 0, 0.32);
     display: flex; flex-direction: column; gap: 8px; min-height: 158px;
     transition: border-color 240ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -650,7 +654,6 @@
     border-radius: 22px; padding: 30px 24px 28px;
     background: #0e0e11; color: #f5f5f7;
     border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 18px 40px rgba(14, 14, 17, 0.12);
     text-align: center;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
     transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -669,31 +672,162 @@
     font-size: 13px; line-height: 1.45; color: rgba(245, 245, 247, 0.6); max-width: 26ch;
   }
 
-  .testimonials-grid {
-    display: grid; grid-template-columns: 1fr; gap: 14px;
+  /* ---------- Horizontal Joined Review Strip (mobile-first, reference card layout) ---------- */
+  .reviews-head {
+    display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px;
   }
-  .testimonial-card {
-    position: relative; border-radius: 20px; padding: 26px 22px 28px;
-    background: rgba(255, 255, 255, 0.56);
-    border: 1px solid rgba(20, 20, 24, 0.11);
-    display: flex; flex-direction: column; gap: 12px;
-    transition: border-color 240ms ease, background 240ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  .reviews-heading {
+    font-size: clamp(1.85rem, 7vw, 2.75rem); font-weight: 600;
+    line-height: 1.08; letter-spacing: -0.03em; color: #141418;
+    max-width: 18ch;
   }
-  .testimonial-card:hover {
-    border-color: rgba(231, 34, 0, 0.35);
-    background: rgba(255, 255, 255, 0.84);
-    transform: translateY(-2px);
+  .reviews-frame {
+    position: relative;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+    margin: 0 -18px;
   }
-  .testimonial-idx {
-    font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
-    color: var(--bg); font-variant-numeric: tabular-nums;
+  .reviews-scroller {
+    display: flex; align-items: stretch;
+    gap: 16px;
+    padding: 8px 18px 20px;
+    overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x proximity;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    cursor: grab;
   }
-  .testimonial-title {
-    font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase;
-    font-size: 1.45rem; line-height: 1.04; letter-spacing: -0.005em; color: #141418;
+  .reviews-scroller::-webkit-scrollbar { display: none; }
+  .reviews-scroller.is-dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
+
+  .review-card {
+    position: relative;
+    flex: 0 0 82%;
+    max-width: 340px;
+    min-height: 316px;
+    padding: 30px 26px 26px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 26px;
+    scroll-snap-align: start;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 0;
+    border-radius: 26px;
+    user-select: none;
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), background 260ms ease;
   }
-  .testimonial-quote {
-    font-size: 14px; line-height: 1.58; color: rgba(20, 20, 24, 0.72);
+  .review-card:hover {
+    transform: translateY(-4px);
+    background: #ffffff;
+  }
+  .review-card::before {
+    content: "“";
+    position: absolute; top: 14px; right: 22px;
+    font-family: Georgia, serif; font-size: 64px; line-height: 1;
+    color: rgba(231, 34, 0, 0.14); pointer-events: none;
+  }
+
+  .review-card.is-summary {
+    align-items: center; justify-content: center; text-align: center; gap: 10px;
+    flex: 0 0 74%; max-width: 288px;
+    background: #0e0e11; color: #f5f5f7;
+  }
+  .review-card.is-summary::before { content: none; }
+  .review-card.is-summary:hover { background: #141418; }
+  .review-card.is-summary .review-score { color: #ffffff; }
+  .review-card.is-summary .review-count { color: #ffffff; }
+  .review-card.is-summary .review-source { color: rgba(245, 245, 247, 0.6); }
+  .review-score {
+    font-size: clamp(3.6rem, 12vw, 4.6rem); font-weight: 700;
+    line-height: 0.96; letter-spacing: -0.04em; color: #222328;
+    font-variant-numeric: tabular-nums;
+  }
+  .review-stars {
+    display: inline-flex; align-items: center; gap: 3px; color: #f59e0b; margin-top: 2px;
+  }
+  .review-stars svg { width: 17px; height: 17px; fill: currentColor; }
+  .review-count {
+    font-size: 13px; font-weight: 700; color: #141418; letter-spacing: -0.01em;
+  }
+  .review-source {
+    font-size: 12px; line-height: 1.4; color: rgba(20, 20, 24, 0.5); max-width: 22ch;
+  }
+
+  .review-quote {
+    font-size: clamp(1.06rem, 4vw, 1.24rem); font-weight: 400;
+    line-height: 1.42; letter-spacing: -0.018em; color: #1b1c20;
+  }
+  .review-meta { display: flex; flex-direction: column; gap: 16px; }
+  .review-author { display: flex; align-items: center; gap: 12px; }
+  .review-avatar {
+    width: 38px; height: 38px; border-radius: 50%; flex: 0 0 auto;
+    display: grid; place-items: center;
+    background: #141418; color: #ffffff;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+  }
+  .review-avatar.is-warm { background: #e72200; }
+  .review-avatar.is-slate { background: #3b4252; }
+  .review-avatar.is-sand { background: #8a5a3c; }
+  .review-name { font-size: 13px; font-weight: 600; color: #141418; line-height: 1.25; }
+  .review-role { font-size: 12px; color: rgba(20, 20, 24, 0.5); line-height: 1.25; }
+
+  .review-btn {
+    width: fit-content;
+    padding: 9px 16px; border-radius: 999px;
+    background: rgba(20, 20, 24, 0.055);
+    color: #141418;
+    font-size: 12px; font-weight: 600; letter-spacing: -0.005em;
+    transition: background 180ms ease, color 180ms ease, transform 100ms ease-out;
+  }
+  .review-btn:hover { background: #141418; color: #ffffff; }
+  .review-btn:active { transform: scale(0.96); }
+
+  .reviews-nav {
+    display: flex; align-items: center; gap: 10px; margin-top: 8px;
+  }
+  .reviews-arrow {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: rgba(255, 255, 255, 0.85);
+    color: #141418; font-size: 18px; line-height: 1;
+    transition: background 180ms ease, color 180ms ease, opacity 180ms ease, transform 100ms ease-out;
+  }
+  .reviews-arrow:hover:not(:disabled) { background: #141418; color: #ffffff; }
+  .reviews-arrow:active:not(:disabled) { transform: scale(0.94); }
+  .reviews-arrow:disabled { opacity: 0.34; cursor: default; }
+
+  /* Full Story Dialog (light editorial sheet matching review cards) */
+  .story-modal {
+    position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 20px;
+    background: rgba(10, 10, 12, 0.56);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    opacity: 0; pointer-events: none;
+    transition: opacity 220ms ease;
+  }
+  .story-modal.is-open { opacity: 1; pointer-events: auto; }
+  .story-sheet {
+    width: min(92vw, 480px); border-radius: 22px; padding: 30px 28px 28px;
+    background: #ffffff; color: #141418;
+    border: 1px solid rgba(20, 20, 24, 0.1);
+    display: flex; flex-direction: column; gap: 20px;
+    transform: translateY(12px) scale(0.96);
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .story-modal.is-open .story-sheet { transform: translateY(0) scale(1); }
+  .story-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .story-tag {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--bg);
+  }
+  .story-close {
+    width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(20, 20, 24, 0.07); color: #141418; font-size: 18px;
+  }
+  .story-quote {
+    font-size: 1.25rem; line-height: 1.45; letter-spacing: -0.02em; color: #141418;
   }
 
   /* ---------- Rounded Editorial Wordmark Footer (mobile-first) ---------- */
@@ -736,12 +870,11 @@
     padding: 8px 12px; border-radius: 999px;
     background: #ffffff; color: #111113;
     border: 1px solid rgba(17, 17, 19, 0.08);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
     font-size: 12px; font-weight: 500; letter-spacing: -0.01em;
     max-width: 100%; overflow: hidden;
-    transition: transform 120ms ease-out, border-color 180ms ease, box-shadow 180ms ease;
+    transition: transform 120ms ease-out, border-color 180ms ease;
   }
-  .footer-pill:hover { border-color: rgba(17, 17, 19, 0.22); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06); }
+  .footer-pill:hover { border-color: rgba(17, 17, 19, 0.22); }
   .footer-pill:active { transform: scale(0.97); }
   .footer-pill svg { width: 14px; height: 14px; flex: 0 0 auto; }
   .footer-pill span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -801,7 +934,6 @@
     position: relative; height: min(80svh, 740px); aspect-ratio: 9 / 16; max-width: 92vw;
     border-radius: 26px; overflow: hidden;
     background: #0d0d10;
-    box-shadow: 0 36px 90px rgba(0, 0, 0, 0.65);
     transform: scale(0.92);
     transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -877,9 +1009,8 @@
     .tool-visual { padding: 18px; border-radius: 20px; }
     .tv-label { font-size: 10px; }
     .cc-lane { height: 28px; }
-    .ae-tile { padding: 16px 14px; }
-    .ae-tile strong { font-size: 28px; }
-    .ae-curve { height: 68px; }
+    .dv-ring { width: 64px; height: 64px; padding: 3.5px; }
+    .dv-node { font-size: 10px; padding: 5px 9px; }
     .cv-canvas { height: 185px; }
     .cv-frame b { font-size: 20px; }
     .cv-swatches i { height: 22px; }
@@ -923,10 +1054,11 @@
     .proof-band { padding: 96px clamp(28px, 5vw, 64px) 112px; }
     .results-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 84px; }
     .result-card { padding: 40px 28px 36px; }
-    .testimonials-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .testimonial-card { padding: 32px 28px 34px; }
-    .testimonial-title { font-size: 1.55rem; }
-    .testimonial-quote { font-size: 15px; }
+    .reviews-frame { margin: 0; }
+    .reviews-scroller { gap: 20px; padding: 10px 4px 24px; }
+    .review-card { flex: 0 0 344px; max-width: 344px; min-height: 360px; padding: 36px 30px 30px; }
+    .review-card.is-summary { flex: 0 0 296px; max-width: 296px; }
+    .reviews-head { margin-bottom: 24px; }
 
     .contact-band { padding: 28px clamp(24px, 3.2vw, 44px) 22px; }
     .footer-card { border-radius: 46px; padding: clamp(52px, 5vw, 72px) clamp(40px, 5.5vw, 88px) 0; gap: clamp(56px, 7vw, 110px); }
@@ -943,7 +1075,7 @@
   /* Apple accessibility signals */
   @media (prefers-reduced-motion: reduce) {
     .reel-glow, .reel-sheen, .reel-progress, .reel-rec, .reel-play-ring,
-    .reel-wave span, .tools-hint svg, .cc-playhead, .ae-curve path, .cap-dot {
+    .reel-wave span, .tools-hint svg, .cc-playhead, .cap-dot {
       animation: none !important;
     }
     .tools-pin { height: auto; overflow-x: auto; overflow-y: hidden; }
@@ -986,7 +1118,7 @@
         <div class="photo"><img src="assets/abinav.jpg" alt="Portrait of Abinav" /></div>
       </div>
       <div class="line line-bottom">
-        <p class="count">( 24 REELS )</p>
+        <p class="count">( 6 REELS )</p>
         <h1 class="word w-bottom" data-split>ABINAV’</h1>
       </div>
     </div>
@@ -1021,7 +1153,7 @@
       </div>
 
       <!-- 01: CapCut -->
-      <article class="tool-card" data-tool="CapCut" style="--card-accent:#ffffff; --card-glow:rgba(255,255,255,0.16);">
+      <article class="tool-card" data-tool="CapCut" style="--card-accent:#00f2ea; --card-glow:rgba(0,242,234,0.24); --card-border:rgba(0,242,234,0.26); background:linear-gradient(155deg,rgba(0,242,234,0.12) 0%,rgba(254,44,85,0.08) 55%,rgba(20,20,24,0.92) 100%);">
         <div class="tool-copy">
           <div class="tool-head">
             <span class="tool-index">01 / 04</span>
@@ -1029,11 +1161,11 @@
           </div>
           <div class="tool-brand-block">
             <div class="tool-icon-row">
-              <div class="tool-icon" style="background:linear-gradient(145deg,#1f1f24,#0b0b0d); border:1px solid rgba(255,255,255,0.2);">
+              <div class="tool-icon" style="background:linear-gradient(145deg,#19191f,#0b0b0f); border:1.5px solid rgba(0,242,234,0.5);">
                 <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
                   <path d="M10 15.5L38 32.5M10 32.5L38 15.5" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/>
-                  <path d="M10 12.5C10 10.6 11.6 9 13.5 9H34.5C36.4 9 38 10.6 38 12.5V15.5L24 24L10 15.5V12.5Z" fill="#fff" fill-opacity="0.14"/>
-                  <path d="M10 35.5C10 37.4 11.6 39 13.5 39H34.5C36.4 39 38 37.4 38 35.5V32.5L24 24L10 32.5V35.5Z" fill="#fff" fill-opacity="0.14"/>
+                  <path d="M10 12.5C10 10.6 11.6 9 13.5 9H34.5C36.4 9 38 10.6 38 12.5V15.5L24 24L10 15.5V12.5Z" fill="#00f2ea" fill-opacity="0.28"/>
+                  <path d="M10 35.5C10 37.4 11.6 39 13.5 39H34.5C36.4 39 38 37.4 38 35.5V32.5L24 24L10 32.5V35.5Z" fill="#fe2c55" fill-opacity="0.28"/>
                 </svg>
               </div>
             </div>
@@ -1048,17 +1180,17 @@
           <div class="tv-label"><span>Magnetic Timeline</span><span>9:16 • 60 FPS</span></div>
           <div class="cc-timeline">
             <div class="cc-lane">
-              <div class="cc-clip" style="width:28%; background:rgba(255,255,255,0.82);"></div>
-              <div class="cc-clip" style="width:42%; background:rgba(231,34,0,0.85);"></div>
-              <div class="cc-clip" style="width:26%; background:rgba(255,255,255,0.55);"></div>
+              <div class="cc-clip" style="width:28%; background:#00f2ea;"></div>
+              <div class="cc-clip" style="width:42%; background:#fe2c55;"></div>
+              <div class="cc-clip" style="width:26%; background:rgba(255,255,255,0.75);"></div>
             </div>
             <div class="cc-lane">
-              <div class="cc-clip" style="width:18%; margin-left:10%; background:rgba(255,255,255,0.38);"></div>
-              <div class="cc-clip" style="width:36%; background:rgba(255,255,255,0.6);"></div>
-              <div class="cc-clip" style="width:24%; background:rgba(255,140,90,0.65);"></div>
+              <div class="cc-clip" style="width:18%; margin-left:10%; background:rgba(0,242,234,0.55);"></div>
+              <div class="cc-clip" style="width:36%; background:rgba(255,255,255,0.65);"></div>
+              <div class="cc-clip" style="width:24%; background:rgba(254,44,85,0.72);"></div>
             </div>
             <div class="cc-lane">
-              <div class="cc-clip" style="width:88%; background:linear-gradient(90deg,rgba(255,255,255,0.22),rgba(231,34,0,0.45),rgba(255,255,255,0.22));"></div>
+              <div class="cc-clip" style="width:88%; background:linear-gradient(90deg,#00f2ea,#ffffff,#fe2c55);"></div>
             </div>
             <div class="cc-playhead"></div>
           </div>
@@ -1066,53 +1198,62 @@
         </div>
       </article>
 
-      <!-- 02: Adobe -->
-      <article class="tool-card" data-tool="Adobe" style="--card-accent:#9999ff; --card-glow:rgba(130,130,255,0.28);">
+      <!-- 02: DaVinci Resolve -->
+      <article class="tool-card" data-tool="DaVinci" style="--card-accent:#38bdf8; --card-glow:rgba(56,189,248,0.24); --card-border:rgba(56,189,248,0.3); background:linear-gradient(155deg,rgba(255,77,77,0.12) 0%,rgba(52,211,153,0.12) 48%,rgba(56,189,248,0.14) 100%), #101218;">
         <div class="tool-copy">
           <div class="tool-head">
             <span class="tool-index">02 / 04</span>
-            <span class="tool-role">Cut, Motion &amp; Grade</span>
+            <span class="tool-role">Color, Cut &amp; Fairlight</span>
           </div>
           <div class="tool-brand-block">
             <div class="tool-icon-row">
-              <div class="tool-icon" style="background:#00005b; border:1.5px solid #9999ff;">
-                <svg viewBox="0 0 48 48" aria-hidden="true">
-                  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#9999ff" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="22" letter-spacing="-1">Pr</text>
-                </svg>
-              </div>
-              <div class="tool-icon" style="background:#00005b; border:1.5px solid #9999ff;">
-                <svg viewBox="0 0 48 48" aria-hidden="true">
-                  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#9999ff" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="22" letter-spacing="-1">Ae</text>
+              <div class="tool-icon" style="background:#101218; border:1.5px solid rgba(255,255,255,0.22);">
+                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <circle cx="24" cy="14.5" r="7.5" fill="#ff4d4d" fill-opacity="0.92"/>
+                  <circle cx="15.5" cy="29.5" r="7.5" fill="#34d399" fill-opacity="0.92"/>
+                  <circle cx="32.5" cy="29.5" r="7.5" fill="#38bdf8" fill-opacity="0.92"/>
+                  <circle cx="24" cy="24" r="3.4" fill="#101218"/>
                 </svg>
               </div>
             </div>
-            <h3 class="tool-name">Adobe</h3>
-            <p class="tool-desc">Premiere Pro for precision storytelling and sound design, paired with After Effects for custom motion graphics, tracking, and polish.</p>
+            <h3 class="tool-name">DaVinci</h3>
+            <p class="tool-desc">DaVinci Resolve for cinematic color grading, node-based look development, precision cuts, and Fairlight audio finishing.</p>
           </div>
           <div class="tool-tags">
-            <span>Premiere Pro</span><span>After Effects</span><span>Color Grade</span><span>Sound Mix</span>
+            <span>Color Grading</span><span>Nodes</span><span>Fusion</span><span>Fairlight</span>
           </div>
         </div>
         <div class="tool-visual" aria-hidden="true">
-          <div class="tv-label"><span>Creative Cloud</span><span>Rec.709 • 24-Bit</span></div>
-          <div class="ae-suite">
-            <div class="ae-badges">
-              <div class="ae-tile"><strong>Pr</strong><span>Sequence</span></div>
-              <div class="ae-tile"><strong>Ae</strong><span>Comps &amp; VFX</span></div>
+          <div class="tv-label"><span>Color Page</span><span>ACEScct • 10-Bit</span></div>
+          <div class="dv-suite">
+            <div class="dv-wheels">
+              <div class="dv-wheel-item">
+                <div class="dv-ring"><div class="dv-ring-in"><i class="dv-dot"></i></div></div>
+                <span>Lift</span>
+              </div>
+              <div class="dv-wheel-item">
+                <div class="dv-ring"><div class="dv-ring-in"><i class="dv-dot"></i></div></div>
+                <span>Gamma</span>
+              </div>
+              <div class="dv-wheel-item">
+                <div class="dv-ring"><div class="dv-ring-in"><i class="dv-dot"></i></div></div>
+                <span>Gain</span>
+              </div>
             </div>
-            <svg class="ae-curve" viewBox="0 0 260 60" fill="none">
-              <path d="M8 50 C 65 50, 95 10, 155 18 C 195 23, 215 10, 252 8" stroke="#9999ff" stroke-width="2.6" stroke-linecap="round"/>
-              <circle cx="8" cy="50" r="3.5" fill="#fff"/>
-              <circle cx="155" cy="18" r="3.5" fill="#9999ff"/>
-              <circle cx="252" cy="8" r="3.5" fill="#fff"/>
-            </svg>
+            <div class="dv-nodes">
+              <span class="dv-node">01 CST</span>
+              <span class="dv-wire"></span>
+              <span class="dv-node is-lut">02 Grade</span>
+              <span class="dv-wire"></span>
+              <span class="dv-node is-out">03 Halation</span>
+            </div>
           </div>
-          <div class="tv-label"><span>Speed Graph</span><span>Bezier Ease</span></div>
+          <div class="tv-label"><span>Node Tree</span><span>Rec.709</span></div>
         </div>
       </article>
 
       <!-- 03: Canva -->
-      <article class="tool-card" data-tool="Canva" style="--card-accent:#00c4cc; --card-glow:rgba(0,196,204,0.28);">
+      <article class="tool-card" data-tool="Canva" style="--card-accent:#00c4cc; --card-glow:rgba(0,196,204,0.34); --card-border:rgba(0,196,204,0.32); background:linear-gradient(155deg,rgba(0,196,204,0.24) 0%,rgba(125,42,232,0.2) 55%,rgba(18,18,26,0.92) 100%);">
         <div class="tool-copy">
           <div class="tool-head">
             <span class="tool-index">03 / 04</span>
@@ -1142,7 +1283,7 @@
                 <div class="cv-swatches">
                   <i style="background:#00c4cc;"></i>
                   <i style="background:#7d2ae8;"></i>
-                  <i style="background:#e72200;"></i>
+                  <i style="background:#ff4f64;"></i>
                 </div>
               </div>
               <div class="cv-mini" style="background:rgba(255,255,255,0.08); justify-content:center; align-items:center;">
@@ -1155,7 +1296,7 @@
       </article>
 
       <!-- 04: Figma -->
-      <article class="tool-card" data-tool="Figma" style="--card-accent:#a259ff; --card-glow:rgba(162,89,255,0.28);">
+      <article class="tool-card" data-tool="Figma" style="--card-accent:#a259ff; --card-glow:rgba(162,89,255,0.34); --card-border:rgba(162,89,255,0.32); background:linear-gradient(155deg,rgba(162,89,255,0.22) 0%,rgba(242,78,30,0.14) 55%,rgba(18,18,24,0.92) 100%);">
         <div class="tool-copy">
           <div class="tool-head">
             <span class="tool-index">04 / 04</span>
@@ -1163,7 +1304,7 @@
           </div>
           <div class="tool-brand-block">
             <div class="tool-icon-row">
-              <div class="tool-icon" style="background:#16161a; border:1px solid rgba(255,255,255,0.2);">
+              <div class="tool-icon" style="background:#16161a; border:1px solid rgba(255,255,255,0.22);">
                 <svg viewBox="0 0 38 57" fill="none" aria-hidden="true" style="width:22px;height:33px;">
                   <path d="M19 28.5A9.5 9.5 0 1 1 28.5 19 9.5 9.5 0 0 1 19 28.5Z" fill="#1ABCFE"/>
                   <path d="M9.5 47.5A9.5 9.5 0 0 1 19 38v9.5a9.5 9.5 0 0 1-9.5 0Z" fill="#0ACF83"/>
@@ -1213,7 +1354,7 @@
       <div class="tools-pills" id="toolsPills">
         <div class="tools-active-pill" id="toolsActivePill" aria-hidden="true"></div>
         <button class="tool-pill is-active" type="button" data-idx="0" role="tab" aria-selected="true">CapCut</button>
-        <button class="tool-pill" type="button" data-idx="1" role="tab" aria-selected="false">Adobe</button>
+        <button class="tool-pill" type="button" data-idx="1" role="tab" aria-selected="false">DaVinci</button>
         <button class="tool-pill" type="button" data-idx="2" role="tab" aria-selected="false">Canva</button>
         <button class="tool-pill" type="button" data-idx="3" role="tab" aria-selected="false">Figma</button>
       </div>
@@ -1316,29 +1457,98 @@
         <p class="result-sub">Average engagement lift for creator &amp; brand feeds.</p>
       </article>
       <article class="result-card">
-        <div class="result-num" data-count-to="6" data-count-suffix="+">6+</div>
+        <div class="result-num" data-count-to="2" data-count-suffix="">2</div>
         <div class="result-label">Brands Served</div>
         <p class="result-sub">Creators and businesses edited, graded, and shipped.</p>
       </article>
     </div>
 
-    <p class="proof-eyebrow">What Clients Say</p>
-    <div class="testimonials-grid">
-      <article class="testimonial-card">
-        <span class="testimonial-idx">01</span>
-        <h3 class="testimonial-title">Creative Energy &amp; Pacing</h3>
-        <p class="testimonial-quote">“Fresh visual ideas, strong opening hooks, and tight pacing that immediately gave our reels a sharper identity on social media.”</p>
-      </article>
-      <article class="testimonial-card">
-        <span class="testimonial-idx">02</span>
-        <h3 class="testimonial-title">Speed &amp; Reliable Delivery</h3>
-        <p class="testimonial-quote">“Edits and final deliveries always arrive inside the promised timeline. Clear communication and zero unnecessary back-and-forth.”</p>
-      </article>
-      <article class="testimonial-card">
-        <span class="testimonial-idx">03</span>
-        <h3 class="testimonial-title">Attention to Detail</h3>
-        <p class="testimonial-quote">“Every revision felt intentional. Sound design, captions, and color grading came together cleanly—exact match to our brief.”</p>
-      </article>
+    <div class="reviews-head">
+      <p class="proof-eyebrow" style="margin-bottom:0;">What Clients Say</p>
+      <h2 class="reviews-heading">Loved by creators &amp; brands.</h2>
+    </div>
+
+    <div class="reviews-frame">
+      <div class="reviews-scroller" id="reviewsScroller" tabindex="0" aria-label="Client reviews">
+        <!-- Summary Rating Card -->
+        <article class="review-card is-summary">
+          <div class="review-score">4.9</div>
+          <div class="review-stars" aria-label="4.9 out of 5 stars">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/></svg>
+          </div>
+          <div class="review-count">20+ projects delivered</div>
+          <p class="review-source">Across Instagram Reels, ads &amp; brand shoots</p>
+        </article>
+
+        <!-- Review 01 -->
+        <article class="review-card">
+          <p class="review-quote">“Fresh visual ideas, strong opening hooks, and tight pacing that immediately gave our reels a sharper identity.”</p>
+          <div class="review-meta">
+            <div class="review-author">
+              <div class="review-avatar is-warm" aria-hidden="true">AR</div>
+              <div>
+                <div class="review-name">Arjun Rao</div>
+                <div class="review-role">Founder, Urban Brew Co.</div>
+              </div>
+            </div>
+            <button class="review-btn" type="button" data-story="0">Read Story</button>
+          </div>
+        </article>
+
+        <!-- Review 02 -->
+        <article class="review-card">
+          <p class="review-quote">“Edits always arrive inside the promised timeline. Clear communication and zero unnecessary back-and-forth.”</p>
+          <div class="review-meta">
+            <div class="review-author">
+              <div class="review-avatar is-slate" aria-hidden="true">KP</div>
+              <div>
+                <div class="review-name">Karthik Pillai</div>
+                <div class="review-role">Content Creator</div>
+              </div>
+            </div>
+            <button class="review-btn" type="button" data-story="1">Read Story</button>
+          </div>
+        </article>
+
+        <!-- Review 03 -->
+        <article class="review-card">
+          <p class="review-quote">“Every revision felt intentional. Sound design, captions, and color grading came together cleanly on the very first pass.”</p>
+          <div class="review-meta">
+            <div class="review-author">
+              <div class="review-avatar is-sand" aria-hidden="true">SM</div>
+              <div>
+                <div class="review-name">Sneha Menon</div>
+                <div class="review-role">Marketing Lead, Nova Fit</div>
+              </div>
+            </div>
+            <button class="review-btn" type="button" data-story="2">Read Story</button>
+          </div>
+        </article>
+
+        <!-- Review 04 -->
+        <article class="review-card">
+          <p class="review-quote">“Our travel montage held viewers past the 30-second mark. Smooth transitions and pacing felt straight out of a film.”</p>
+          <div class="review-meta">
+            <div class="review-author">
+              <div class="review-avatar" aria-hidden="true">VD</div>
+              <div>
+                <div class="review-name">Vikram Das</div>
+                <div class="review-role">Travel Filmmaker</div>
+              </div>
+            </div>
+            <button class="review-btn" type="button" data-story="3">Read Story</button>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="reviews-nav">
+      <button class="reviews-arrow" type="button" id="reviewsPrev" aria-label="Scroll reviews left">←</button>
+      <button class="reviews-arrow" type="button" id="reviewsNext" aria-label="Scroll reviews right">→</button>
     </div>
   </div>
 </section>
@@ -1407,6 +1617,24 @@
     </div>
   </div>
 </footer>
+
+<!-- Review Story Modal -->
+<div class="story-modal" id="storyModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Client review story">
+  <div class="story-sheet">
+    <div class="story-top">
+      <span class="story-tag" id="storyTag">Instagram Reels</span>
+      <button class="story-close" type="button" id="storyClose" aria-label="Close review">×</button>
+    </div>
+    <p class="story-quote" id="storyQuote"></p>
+    <div class="review-author">
+      <div class="review-avatar" id="storyAvatar" aria-hidden="true">AR</div>
+      <div>
+        <div class="review-name" id="storyName"></div>
+        <div class="review-role" id="storyRole"></div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- Translucent 9:16 Continuous Looping Reel Preview Sheet -->
 <div class="reel-modal" id="reelModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Reel preview">
@@ -2138,10 +2366,77 @@ if (!reduce) {
     });
   });
 
-  gsap.from(".testimonial-card", {
-    y: 22, opacity: 0, duration: 0.75, stagger: 0.1, ease: "power3.out",
-    scrollTrigger: { trigger: ".testimonials-grid", start: "top 85%", once: true },
+  gsap.from(".reviews-frame", {
+    y: 22, opacity: 0, duration: 0.75, ease: "power3.out",
+    scrollTrigger: { trigger: ".reviews-frame", start: "top 86%", once: true },
   });
+}
+
+/* ---------------- Horizontal Reviews Strip: arrows + drag-to-scroll + Read Story modal ---------------- */
+const STORIES = [
+  { tag: "Instagram Reels", initials: "AR", cls: "is-warm", name: "Arjun Rao", role: "Founder, Urban Brew Co.", quote: "“Fresh visual ideas, strong opening hooks, and tight pacing that immediately gave our reels a sharper identity. Our launch reel outperformed every post from the last quarter.”" },
+  { tag: "Creator Retainer", initials: "KP", cls: "is-slate", name: "Karthik Pillai", role: "Content Creator", quote: "“Edits always arrive inside the promised timeline. Clear communication, sharp captions, and zero unnecessary back-and-forth make weekly posting effortless.”" },
+  { tag: "Brand & Ads", initials: "SM", cls: "is-sand", name: "Sneha Menon", role: "Marketing Lead, Nova Fit", quote: "“Every revision felt intentional. Sound design, captions, and color grading came together cleanly on the very first pass and matched our brand voice.”" },
+  { tag: "Travel & Lifestyle", initials: "VD", cls: "", name: "Vikram Das", role: "Travel Filmmaker", quote: "“Our travel montage held viewers past the 30-second mark. Smooth transitions, beat-synced cuts, and atmospheric color felt straight out of a film.”" },
+];
+const revScroller = document.getElementById("reviewsScroller");
+const revPrev = document.getElementById("reviewsPrev");
+const revNext = document.getElementById("reviewsNext");
+if (revScroller && revPrev && revNext) {
+  const stepWidth = () => {
+    const c = revScroller.querySelector(".review-card:not(.is-summary)");
+    return c ? c.offsetWidth : 320;
+  };
+  const syncArrows = () => {
+    revPrev.disabled = revScroller.scrollLeft <= 2;
+    revNext.disabled = revScroller.scrollLeft + revScroller.clientWidth >= revScroller.scrollWidth - 2;
+  };
+  revPrev.addEventListener("click", () => revScroller.scrollBy({ left: -stepWidth(), behavior: "smooth" }));
+  revNext.addEventListener("click", () => revScroller.scrollBy({ left: stepWidth(), behavior: "smooth" }));
+  revScroller.addEventListener("scroll", syncArrows, { passive: true });
+  addEventListener("resize", syncArrows);
+  syncArrows();
+
+  // Desktop pointer drag-to-scroll
+  let isDown = false, startX = 0, startLeft = 0;
+  revScroller.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse" || e.target.closest("button")) return;
+    isDown = true; startX = e.clientX; startLeft = revScroller.scrollLeft;
+    revScroller.classList.add("is-dragging");
+  });
+  addEventListener("pointermove", (e) => {
+    if (!isDown) return;
+    revScroller.scrollLeft = startLeft - (e.clientX - startX);
+  });
+  addEventListener("pointerup", () => { isDown = false; revScroller.classList.remove("is-dragging"); });
+}
+
+const storyModal = document.getElementById("storyModal");
+if (storyModal) {
+  const sTag = document.getElementById("storyTag");
+  const sQuote = document.getElementById("storyQuote");
+  const sAvatar = document.getElementById("storyAvatar");
+  const sName = document.getElementById("storyName");
+  const sRole = document.getElementById("storyRole");
+  const closeStory = () => { storyModal.classList.remove("is-open"); storyModal.setAttribute("aria-hidden", "true"); };
+
+  document.querySelectorAll("[data-story]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const item = STORIES[Number(btn.dataset.story)];
+      if (!item) return;
+      sTag.textContent = item.tag;
+      sQuote.textContent = item.quote;
+      sAvatar.textContent = item.initials;
+      sAvatar.className = `review-avatar ${item.cls}`;
+      sName.textContent = item.name;
+      sRole.textContent = item.role;
+      storyModal.classList.add("is-open");
+      storyModal.setAttribute("aria-hidden", "false");
+    });
+  });
+  document.getElementById("storyClose").addEventListener("click", closeStory);
+  storyModal.addEventListener("click", (e) => { if (e.target === storyModal) closeStory(); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && storyModal.classList.contains("is-open")) closeStory(); });
 }
 
 function handleResize() {
